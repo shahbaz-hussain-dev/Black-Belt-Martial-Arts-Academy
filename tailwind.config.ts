@@ -1,4 +1,13 @@
 import type { Config } from "tailwindcss";
+import {
+  borderRadius,
+  colors,
+  easing,
+  fonts,
+  shadows,
+  spacing,
+  timing,
+} from "./src/config/theme.config";
 
 const config: Config = {
   content: [
@@ -9,9 +18,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        primary: {
+          black: colors.black,
+          gold: colors.gold,
+          red: colors.red,
+        },
+        neutral: {
+          darkGray: colors.darkGray,
+          mediumGray: colors.mediumGray,
+          lightGray: colors.lightGray,
+        },
+        accent: {
+          green: colors.green,
+          orange: colors.orange,
+          blue: colors.blue,
+        },
+        surface: {
+          dark: colors.bgDark,
+          light: colors.bgLight,
+        },
       },
+      fontFamily: {
+        heading: fonts.heading.split(", "),
+        body: fonts.body.split(", "),
+        urdu: fonts.urdu.split(", "),
+      },
+      spacing,
+      boxShadow: shadows,
+      borderRadius,
+      transitionDuration: {
+        fast: timing.fast,
+        normal: timing.normal,
+        slow: timing.slow,
+        slower: timing.slower,
+      },
+      transitionTimingFunction: easing,
     },
   },
   plugins: [],
