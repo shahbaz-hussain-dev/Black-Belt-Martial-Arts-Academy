@@ -10,6 +10,10 @@ export const colors = {
   mediumGray: "#4A4A4A",
   lightGray: "#F5F5F5",
   green: "#4CAF50",
+  // Darker green for CTA buttons: white text on #4CAF50 is only ~2.8:1.
+  // #2E7D32 gives ~5.1:1 and passes WCAG AA for normal text.
+  greenDark: "#2E7D32",
+  greenDarkHover: "#1B5E20",
   orange: "#FF9800",
   blue: "#2196F3",
   bgDark: "#0F0F0F",

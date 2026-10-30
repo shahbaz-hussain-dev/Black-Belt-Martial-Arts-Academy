@@ -30,6 +30,8 @@ const config: Config = {
         },
         accent: {
           green: colors.green,
+          greenDark: colors.greenDark,
+          greenDarkHover: colors.greenDarkHover,
           orange: colors.orange,
           blue: colors.blue,
         },
