@@ -41,6 +41,9 @@ export default function Footer() {
           <a href={`mailto:${siteConfig.email}`} className="block hover:text-primary-gold">
             {siteConfig.email}
           </a>
+          <Link href="/contact" className="mt-2 inline-flex min-h-12 items-center hover:text-primary-gold">
+            Send us a message
+          </Link>
         </div>
       </Container>
 

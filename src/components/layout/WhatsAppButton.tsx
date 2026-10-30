@@ -1,14 +1,10 @@
 import { FaWhatsapp } from "react-icons/fa";
-import { siteConfig } from "@/config/site.config";
+import { getWhatsAppLink } from "@/utils/whatsapp";
 
 export default function WhatsAppButton() {
-  const href = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-    siteConfig.whatsappMessage,
-  )}`;
-
   return (
     <a
-      href={href}
+      href={getWhatsAppLink()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
