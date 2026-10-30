@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import { FormField, Input, Select } from "@/components/ui/Form";
 import { BELT_LEVELS } from "@/constants/belts";
 import { appendSubmission } from "@/lib/storage";
+import { trackEvent } from "@/lib/analytics";
 import type { EnrollmentFormData, PaymentMethod, TimingPreference } from "@/types/forms";
 import { sanitizeText } from "@/utils/sanitize";
 import {
@@ -54,6 +55,7 @@ export default function EnrollmentForm() {
     }
     setSaveError(false);
     setSubmitted(true);
+    trackEvent("enrollment_submit", { belt: cleaned.beltLevel, payment: cleaned.paymentMethod });
   };
 
   if (submitted) {

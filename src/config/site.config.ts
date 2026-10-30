@@ -3,6 +3,10 @@
 
 export const siteConfig = {
   name: "Black Belt Martial Arts Academy",
+  // Set NEXT_PUBLIC_SITE_URL once the domain is decided (TBD by client).
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Set NEXT_PUBLIC_GA_MEASUREMENT_ID to enable Google Analytics (G-XXXXXXX).
+  analyticsId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "",
   locations: ["Islamabad", "Rawalpindi"],
   // Set NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local (digits only, with country code).
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923001234567", // TODO

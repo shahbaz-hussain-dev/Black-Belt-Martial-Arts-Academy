@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import { FormField, Input, Select, Textarea } from "@/components/ui/Form";
 import { BELT_LEVELS } from "@/constants/belts";
 import { appendSubmission } from "@/lib/storage";
+import { trackEvent } from "@/lib/analytics";
 import type { FreeTrialFormData, TimingPreference } from "@/types/forms";
 import { sanitizeText } from "@/utils/sanitize";
 import { getWhatsAppLink } from "@/utils/whatsapp";
@@ -62,6 +63,7 @@ export default function FreeTrialForm() {
     }
     setSaveError(false);
     setSubmitted(cleaned);
+    trackEvent("free_trial_submit", { belt: cleaned.beltInterest, timing: cleaned.timingPreference });
   };
 
   if (submitted) {

@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import Button from "@/components/ui/Button";
 import { FormField, Input, Textarea } from "@/components/ui/Form";
 import { appendSubmission } from "@/lib/storage";
+import { trackEvent } from "@/lib/analytics";
 import type { ContactFormData } from "@/types/forms";
 import { sanitizeText } from "@/utils/sanitize";
 import { normalizePhone, validateEmail, validatePhone } from "@/utils/validation";
@@ -34,6 +35,7 @@ export default function ContactForm() {
     }
     setSaveError(false);
     setSent(true);
+    trackEvent("contact_submit");
     reset();
   };
 
