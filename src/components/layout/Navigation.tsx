@@ -30,8 +30,8 @@ export default function Navigation({
                 href={href}
                 onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-12 items-center px-2 text-base font-medium transition-colors duration-normal hover:text-primary-gold ${
-                  isActive ? "text-primary-gold" : "text-white"
+                className={`inline-flex min-h-12 items-center px-2 pb-2 text-base font-semibold text-white transition-colors duration-200 ${
+                  isActive ? "border-b-2 border-primary-gold" : "border-b-2 border-transparent hover:text-primary-gold"
                 }`}
               >
                 {label}
