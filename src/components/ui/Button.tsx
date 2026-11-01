@@ -2,7 +2,7 @@
 
 import { motion, type HTMLMotionProps } from "framer-motion";
 
-type ButtonVariant = "primary" | "secondary";
+type ButtonVariant = "primary" | "secondary" | "ghost";
 
 type ButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
   variant?: ButtonVariant;
@@ -10,10 +10,11 @@ type ButtonProps = Omit<HTMLMotionProps<"button">, "children"> & {
 };
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary:
-    "bg-accent-greenDark text-white hover:bg-accent-greenDarkHover hover:shadow-lg disabled:bg-neutral-mediumGray",
+  primary: "bg-primary-gold text-primary-black hover:bg-opacity-90",
   secondary:
-    "bg-primary-black text-white border-2 border-primary-gold hover:bg-neutral-darkGray hover:shadow-[0_0_20px_rgba(212,175,55,0.5)]",
+    "bg-primary-black text-white border-2 border-primary-gold hover:bg-primary-gold hover:text-primary-black",
+  ghost:
+    "bg-transparent text-primary-gold border-2 border-primary-gold hover:bg-primary-gold hover:text-primary-black",
 };
 
 export default function Button({
@@ -27,7 +28,7 @@ export default function Button({
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
       transition={{ duration: 0.2 }}
-      className={`inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 text-base font-semibold transition-colors duration-normal disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex h-12 items-center justify-center rounded-none px-6 font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${className}`}
       {...rest}
     >
       {children}
