@@ -1,4 +1,3 @@
-import { Container } from "@/components/ui";
 import Reveal from "@/components/common/Reveal";
 import CountUp from "@/components/common/CountUp";
 import { STATS } from "@/constants/data";
