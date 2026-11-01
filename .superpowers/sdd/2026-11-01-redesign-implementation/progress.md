@@ -121,3 +121,13 @@ Task 6: complete (commits 674fbee..3596863, tests: npm test -- tests/unit/Header
 **Next Tasks:** Tasks 7-16 (Hero Section, Sections, Imagery, Animations, Testing)
 
 Ledger last updated: 2026-11-01 21:45:00
+
+### Task 7: Rebuild Hero Section
+- Redesign: Full-screen background, dark overlay, left-aligned text
+- Implementation: Motion.div with parallax, fade-in animations
+- All HeroSection tests passing (5 tests)
+- Commit: af8fe1d ✓
+Task 7: complete (commits 3596863..af8fe1d, tests: npm test -- tests/unit/HeroSection.test.tsx → 5/5 pass)
+
+**Progress: 7/16 tasks (43.75%)**
+
