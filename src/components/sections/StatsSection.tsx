@@ -4,7 +4,7 @@ import { STATS } from "@/constants/data";
 
 export default function StatsSection() {
   return (
-    <section className="py-20 bg-warm-cream">
+    <section className="py-20">
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {STATS.map(({ value, suffix, label }, index) => (

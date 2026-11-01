@@ -5,7 +5,7 @@ import { PROGRAMS } from "@/constants/data";
 
 export default function ProgramsOverview() {
   return (
-    <section className="bg-warm-cream py-20">
+    <section className="py-20">
       <Container>
         <h2 className="mb-12 text-center text-primary-black text-4xl font-bold">Our Programs</h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

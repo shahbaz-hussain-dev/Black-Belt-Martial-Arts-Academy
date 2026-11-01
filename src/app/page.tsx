@@ -15,12 +15,33 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      {/* Full-screen hero */}
       <HeroSection />
-      <StatsSection />
-      <ProgramsOverview />
-      <WhyChooseUs />
-      <TestimonialSlider />
-      <CTASection />
+
+      {/* Warm cream background sections */}
+      <div className="bg-warm-cream">
+        <ProgramsOverview />
+      </div>
+
+      {/* Black background section */}
+      <div className="bg-primary-black">
+        <WhyChooseUs />
+      </div>
+
+      {/* Warm cream background section */}
+      <div className="bg-warm-cream">
+        <StatsSection />
+      </div>
+
+      {/* Black background section */}
+      <div className="bg-primary-black">
+        <TestimonialSlider />
+      </div>
+
+      {/* Burnt orange CTA section */}
+      <div className="bg-burnt-orange">
+        <CTASection />
+      </div>
     </>
   );
 }
