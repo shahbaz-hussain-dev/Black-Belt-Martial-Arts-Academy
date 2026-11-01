@@ -16,7 +16,7 @@ export default function Card({
   children,
 }: CardProps) {
   return (
-    <article className="flex h-full flex-col rounded-md bg-white p-6 shadow-md transition-all duration-normal hover:-translate-y-1 hover:shadow-lg">
+    <article className="flex h-full flex-col border-t-2 border-primary-gold rounded-lg bg-white p-8 shadow-md transition-shadow duration-300 hover:shadow-lg">
       {imageSrc && (
         <Image
           src={imageSrc}
