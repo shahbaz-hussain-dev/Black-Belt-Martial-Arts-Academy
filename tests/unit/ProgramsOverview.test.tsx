@@ -12,10 +12,10 @@ describe('ProgramsOverview Component', () => {
     expect(heading || screen.getByText(/program/i)).toBeInTheDocument();
   });
 
-  test('section has warm cream background', () => {
+  test('section has proper padding', () => {
     render(<ProgramsOverview />);
     const section = document.querySelector('section');
-    expect(section).toHaveClass('bg-warm-cream');
+    expect(section).toHaveClass('py-20');
   });
 
   test('renders with proper structure', () => {
