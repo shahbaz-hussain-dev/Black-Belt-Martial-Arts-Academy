@@ -1,7 +1,7 @@
 import { forwardRef, useId } from "react";
 
 const CONTROL_CLASSES =
-  "w-full rounded-md border border-[#E0E0E0] px-4 py-3 text-base font-body transition-colors duration-normal placeholder:text-[#999] focus:border-primary-gold focus:shadow-[0_0_0_3px_rgba(212,175,55,0.1)] focus:outline-none aria-[invalid=true]:border-primary-red";
+  "w-full rounded-md border-2 border-neutral-mediumGray px-4 py-2 text-base font-body transition-colors duration-200 placeholder:text-neutral-mediumGray focus:border-primary-gold focus:outline-none aria-[invalid=true]:border-primary-red";
 
 type FormFieldProps = {
   label: string;
@@ -81,7 +81,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     <textarea
       ref={ref}
       aria-invalid={invalid || undefined}
-      className={`${CONTROL_CLASSES} min-h-28 ${className}`}
+      className={`${CONTROL_CLASSES} min-h-[120px] resize-none ${className}`}
       {...rest}
     />
   );
