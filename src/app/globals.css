@@ -8,8 +8,8 @@
   --font-body: 'Inter', 'Segoe UI', sans-serif;
   --font-urdu: 'Jameel Noori Nastaliq', serif;
 
-  --text-h1: 48px;
-  --text-h2: 36px;
+  --text-h1: 56px;
+  --text-h2: 40px;
   --text-h3: 28px;
   --text-body: 16px;
   --text-small: 14px;
@@ -25,6 +25,10 @@
   --color-medium-gray: #4A4A4A;
   --color-light-gray: #F5F5F5;
   --color-green: #4CAF50;
+  --color-warm-cream: #F5E6D3;
+  --color-burnt-orange: #D97706;
+  --color-deep-navy: #1A3A52;
+  --color-sage-green: #6B8E6F;
 
   --background: var(--color-white);
   --foreground: var(--color-dark-gray);
@@ -32,8 +36,8 @@
 
 @media (max-width: 767px) {
   :root {
-    --text-h1: 32px;
-    --text-h2: 24px;
+    --text-h1: 36px;
+    --text-h2: 28px;
     --text-h3: 20px;
     --text-body: 14px;
   }

@@ -18,6 +18,11 @@ export const colors = {
   blue: "#2196F3",
   bgDark: "#0F0F0F",
   bgLight: "#FAFAFA",
+  // South Asian warmth colors for redesign
+  warmCream: "#F5E6D3",
+  burntOrange: "#D97706",
+  deepNavy: "#1A3A52",
+  sageGreen: "#6B8E6F",
 } as const;
 
 export const fonts = {

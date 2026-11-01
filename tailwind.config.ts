@@ -39,6 +39,10 @@ const config: Config = {
           dark: colors.bgDark,
           light: colors.bgLight,
         },
+        warmCream: colors.warmCream,
+        burntOrange: colors.burntOrange,
+        deepNavy: colors.deepNavy,
+        sageGreen: colors.sageGreen,
       },
       fontFamily: {
         heading: fonts.heading.split(", "),
