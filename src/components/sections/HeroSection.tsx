@@ -12,23 +12,21 @@ export default function HeroSection() {
       ref={parallaxRef}
       className="relative w-full h-screen md:min-h-screen overflow-hidden bg-primary-black"
     >
-      {/* Animated Background with Video Support */}
-      {/* Video - if you add video.mp4, it will play here */}
+      {/* Video Background - Full Screen */}
       <video
         autoPlay
         muted
         loop
         playsInline
         preload="metadata"
-        className="absolute inset-0 w-full h-full object-cover hidden md:block"
-        onError={() => console.log("Video not found - using gradient fallback")}
+        className="absolute inset-0 w-full h-full object-cover"
       >
         <source src="/videos/hero-background.mp4" type="video/mp4" />
       </video>
 
-      {/* Animated gradient background with martial arts energy effect */}
+      {/* Fallback Gradient (for when video loads or mobile) */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-br from-neutral-darkGray via-primary-black to-neutral-darkGray"
+        className="absolute inset-0 bg-gradient-to-br from-neutral-darkGray via-primary-black to-neutral-darkGray md:hidden"
         initial={{ scale: 1 }}
         animate={{
           scale: [1, 1.05, 1],
@@ -36,96 +34,6 @@ export default function HeroSection() {
         }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
-
-      {/* Animated martial arts energy lines - creates video-like effect */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-30"
-        viewBox="0 0 1200 800"
-        preserveAspectRatio="none"
-      >
-        {/* Horizontal energy lines */}
-        <motion.line
-          x1="0"
-          y1="200"
-          x2="1200"
-          y2="200"
-          stroke="#D4AF37"
-          strokeWidth="1"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: [0, 1, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.line
-          x1="0"
-          y1="400"
-          x2="1200"
-          y2="400"
-          stroke="#D97706"
-          strokeWidth="1"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: [0, 1, 0] }}
-          transition={{ duration: 2.5, delay: 0.3, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.line
-          x1="0"
-          y1="600"
-          x2="1200"
-          y2="600"
-          stroke="#D4AF37"
-          strokeWidth="1"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: [0, 1, 0] }}
-          transition={{ duration: 3, delay: 0.6, repeat: Infinity, ease: "easeInOut" }}
-        />
-
-        {/* Diagonal power lines */}
-        <motion.line
-          x1="0"
-          y1="0"
-          x2="1200"
-          y2="800"
-          stroke="#D4AF37"
-          strokeWidth="2"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.line
-          x1="1200"
-          y1="0"
-          x2="0"
-          y2="800"
-          stroke="#D97706"
-          strokeWidth="2"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0] }}
-          transition={{ duration: 4, delay: 1, repeat: Infinity, ease: "easeInOut" }}
-        />
-
-        {/* Center power burst circles */}
-        <motion.circle
-          cx="600"
-          cy="400"
-          r="50"
-          fill="none"
-          stroke="#D4AF37"
-          strokeWidth="2"
-          initial={{ r: 20, opacity: 1 }}
-          animate={{ r: [20, 150, 300], opacity: [1, 0.5, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
-        />
-        <motion.circle
-          cx="600"
-          cy="400"
-          r="50"
-          fill="none"
-          stroke="#D97706"
-          strokeWidth="2"
-          initial={{ r: 20, opacity: 1 }}
-          animate={{ r: [20, 150, 300], opacity: [1, 0.5, 0] }}
-          transition={{ duration: 3, delay: 1.5, repeat: Infinity, ease: "easeOut" }}
-        />
-      </svg>
 
       {/* Dark Overlay (30% opacity) */}
       <div className="absolute inset-0 bg-black opacity-30" />
