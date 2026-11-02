@@ -28,6 +28,7 @@ jest.mock('framer-motion', () => ({
         {children}
       </div>
     ),
+    line: ({ ...props }: any) => <line {...props} />,
   },
 }));
 
