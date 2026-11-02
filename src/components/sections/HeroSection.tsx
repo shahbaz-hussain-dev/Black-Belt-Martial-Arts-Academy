@@ -12,7 +12,8 @@ export default function HeroSection() {
       ref={parallaxRef}
       className="relative w-full h-screen md:min-h-screen overflow-hidden bg-primary-black"
     >
-      {/* Background Video - Martial Arts Training from Free Stock */}
+      {/* Animated Background with Video Support */}
+      {/* Video - if you add video.mp4, it will play here */}
       <video
         autoPlay
         muted
@@ -20,19 +21,20 @@ export default function HeroSection() {
         playsInline
         preload="metadata"
         className="absolute inset-0 w-full h-full object-cover hidden md:block"
+        onError={() => console.log("Video not found - using gradient fallback")}
       >
-        {/* Free martial arts training video from Pixabay */}
-        <source src="https://cdn.pixabay.com/vimeo/759922485/Karate-91791.mp4" type="video/mp4" />
-        {/* Fallback video */}
-        <source src="https://www.pexels.com/download/video/3571093/" type="video/mp4" />
+        <source src="/videos/hero-background.mp4" type="video/mp4" />
       </video>
 
-      {/* Fallback background - gradient for visual interest */}
+      {/* Animated gradient background */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-br from-neutral-darkGray via-primary-black to-primary-black"
+        className="absolute inset-0 bg-gradient-to-br from-neutral-darkGray via-primary-black to-neutral-darkGray"
         initial={{ scale: 1 }}
-        whileInView={{ scale: 1.02 }}
-        transition={{ duration: 10 }}
+        animate={{
+          scale: [1, 1.05, 1],
+          opacity: [0.9, 1, 0.9]
+        }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
 
       {/* Dark Overlay (30% opacity) */}
