@@ -12,7 +12,20 @@ export default function HeroSection() {
       ref={parallaxRef}
       className="relative w-full h-screen md:min-h-screen overflow-hidden bg-primary-black"
     >
-      {/* Background Image with Overlay */}
+      {/* Background Video with Fallback Image */}
+      <video
+        autoPlay
+        muted
+        loop
+        className="absolute inset-0 w-full h-full object-cover"
+        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect fill='%23333' width='1200' height='800'/%3E%3Ctext x='600' y='400' text-anchor='middle' font-size='24' fill='%23666' dominant-baseline='middle'%3E[Hero Video - Taekwondo Training]%3C/text%3E%3C/svg%3E"
+      >
+        {/* Add video source - replace with real Unsplash or your video URL */}
+        <source src="https://media.istockphoto.com/id/1486385263/video/man-training-martial-arts-at-home.mp4?s=mp4-640x640-is" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      {/* Fallback image background for browsers that don't support video */}
       <motion.div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
