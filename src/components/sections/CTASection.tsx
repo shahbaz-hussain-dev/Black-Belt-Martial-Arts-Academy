@@ -5,7 +5,7 @@ import FreeTrialButton from "@/components/forms/FreeTrialButton";
 
 export default function CTASection() {
   return (
-    <section className="bg-primary-red py-16 text-white">
+    <section className="bg-burnt-orange py-20 text-white">
       <Reveal>
         <Container className="text-center">
           <h2 className="mb-4 text-white">Start Your Journey to Black Belt</h2>
@@ -16,7 +16,7 @@ export default function CTASection() {
             <FreeTrialButton variant="secondary" className="w-full sm:w-auto" />
             <a
               href={`tel:${siteConfig.phoneDisplay.replace(/\s/g, "")}`}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-md border-2 border-white px-6 py-3 font-semibold text-white hover:bg-white hover:text-primary-red sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-md border-2 border-white px-6 py-3 font-semibold text-white hover:bg-white hover:text-burnt-orange sm:w-auto"
             >
               Call {siteConfig.phoneDisplay}
             </a>

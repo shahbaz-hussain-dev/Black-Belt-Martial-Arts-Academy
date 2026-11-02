@@ -26,7 +26,7 @@ export default function HeroSection() {
         <source src="/videos/hero-background.mp4" type="video/mp4" />
       </video>
 
-      {/* Animated gradient background */}
+      {/* Animated gradient background with martial arts energy effect */}
       <motion.div
         className="absolute inset-0 bg-gradient-to-br from-neutral-darkGray via-primary-black to-neutral-darkGray"
         initial={{ scale: 1 }}
@@ -36,6 +36,36 @@ export default function HeroSection() {
         }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
+
+      {/* Animated accent lines for martial arts energy effect */}
+      <svg
+        className="absolute inset-0 w-full h-full opacity-20"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="none"
+      >
+        <motion.line
+          x1="0"
+          y1="0"
+          x2="1200"
+          y2="800"
+          stroke="#D4AF37"
+          strokeWidth="2"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.line
+          x1="1200"
+          y1="0"
+          x2="0"
+          y2="800"
+          stroke="#D97706"
+          strokeWidth="2"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 3, delay: 0.5, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </svg>
 
       {/* Dark Overlay (30% opacity) */}
       <div className="absolute inset-0 bg-black opacity-30" />
