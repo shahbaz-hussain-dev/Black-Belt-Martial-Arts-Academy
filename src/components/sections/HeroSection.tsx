@@ -12,16 +12,19 @@ export default function HeroSection() {
       ref={parallaxRef}
       className="relative w-full h-screen md:min-h-screen overflow-hidden bg-primary-black"
     >
-      {/* Background Video (optional - add video to public/videos/hero-background.mp4) */}
+      {/* Background Video - Martial Arts Training from Free Stock */}
       <video
         autoPlay
         muted
         loop
         playsInline
-        preload="none"
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover hidden md:block"
       >
-        <source src="/videos/hero-background.mp4" type="video/mp4" />
+        {/* Free martial arts training video from Pixabay */}
+        <source src="https://cdn.pixabay.com/vimeo/759922485/Karate-91791.mp4" type="video/mp4" />
+        {/* Fallback video */}
+        <source src="https://www.pexels.com/download/video/3571093/" type="video/mp4" />
       </video>
 
       {/* Fallback background - gradient for visual interest */}
