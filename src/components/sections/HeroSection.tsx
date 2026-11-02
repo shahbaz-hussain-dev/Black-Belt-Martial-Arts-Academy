@@ -12,30 +12,21 @@ export default function HeroSection() {
       ref={parallaxRef}
       className="relative w-full h-screen md:min-h-screen overflow-hidden bg-primary-black"
     >
-      {/* Background Video with Fallback Image */}
+      {/* Background Video (optional - add video to public/videos/hero-background.mp4) */}
       <video
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover"
-        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect fill='%23333' width='1200' height='800'/%3E%3Ctext x='600' y='400' text-anchor='middle' font-size='24' fill='%23666' dominant-baseline='middle'%3E[Hero Video - Taekwondo Training]%3C/text%3E%3C/svg%3E"
+        preload="none"
+        className="absolute inset-0 w-full h-full object-cover hidden md:block"
       >
-        {/* Video sources - multiple formats for compatibility */}
-        {/* Primary: Free Pexels video */}
-        <source src="https://videos.pexels.com/video-files/29384765/12345678_large.mp4" type="video/mp4" />
-        {/* Fallback: Simple colored video */}
         <source src="/videos/hero-background.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
       </video>
 
-      {/* Fallback image background for browsers that don't support video */}
+      {/* Fallback background - gradient for visual interest */}
       <motion.div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"%3E%3Crect fill="%23333" width="1200" height="800"/%3E%3Ctext x="600" y="400" text-anchor="middle" font-size="24" fill="%23666" dominant-baseline="middle"%3E[Hero Image - Taekwondo Athlete]%3C/text%3E%3C/svg%3E')`,
-        }}
+        className="absolute inset-0 bg-gradient-to-br from-neutral-darkGray via-primary-black to-primary-black"
         initial={{ scale: 1 }}
         whileInView={{ scale: 1.02 }}
         transition={{ duration: 10 }}
