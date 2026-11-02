@@ -37,12 +37,48 @@ export default function HeroSection() {
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Animated accent lines for martial arts energy effect */}
+      {/* Animated martial arts energy lines - creates video-like effect */}
       <svg
-        className="absolute inset-0 w-full h-full opacity-20"
+        className="absolute inset-0 w-full h-full opacity-30"
         viewBox="0 0 1200 800"
         preserveAspectRatio="none"
       >
+        {/* Horizontal energy lines */}
+        <motion.line
+          x1="0"
+          y1="200"
+          x2="1200"
+          y2="200"
+          stroke="#D4AF37"
+          strokeWidth="1"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: [0, 1, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.line
+          x1="0"
+          y1="400"
+          x2="1200"
+          y2="400"
+          stroke="#D97706"
+          strokeWidth="1"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: [0, 1, 0] }}
+          transition={{ duration: 2.5, delay: 0.3, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.line
+          x1="0"
+          y1="600"
+          x2="1200"
+          y2="600"
+          stroke="#D4AF37"
+          strokeWidth="1"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: [0, 1, 0] }}
+          transition={{ duration: 3, delay: 0.6, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        {/* Diagonal power lines */}
         <motion.line
           x1="0"
           y1="0"
@@ -50,9 +86,9 @@ export default function HeroSection() {
           y2="800"
           stroke="#D4AF37"
           strokeWidth="2"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.line
           x1="1200"
@@ -61,9 +97,33 @@ export default function HeroSection() {
           y2="800"
           stroke="#D97706"
           strokeWidth="2"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 3, delay: 0.5, repeat: Infinity, ease: "easeInOut" }}
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0] }}
+          transition={{ duration: 4, delay: 1, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        {/* Center power burst circles */}
+        <motion.circle
+          cx="600"
+          cy="400"
+          r="50"
+          fill="none"
+          stroke="#D4AF37"
+          strokeWidth="2"
+          initial={{ r: 20, opacity: 1 }}
+          animate={{ r: [20, 150, 300], opacity: [1, 0.5, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
+        />
+        <motion.circle
+          cx="600"
+          cy="400"
+          r="50"
+          fill="none"
+          stroke="#D97706"
+          strokeWidth="2"
+          initial={{ r: 20, opacity: 1 }}
+          animate={{ r: [20, 150, 300], opacity: [1, 0.5, 0] }}
+          transition={{ duration: 3, delay: 1.5, repeat: Infinity, ease: "easeOut" }}
         />
       </svg>
 
