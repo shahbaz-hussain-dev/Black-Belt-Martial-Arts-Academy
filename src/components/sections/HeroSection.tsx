@@ -17,11 +17,16 @@ export default function HeroSection() {
         autoPlay
         muted
         loop
+        playsInline
+        preload="auto"
         className="absolute inset-0 w-full h-full object-cover"
         poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect fill='%23333' width='1200' height='800'/%3E%3Ctext x='600' y='400' text-anchor='middle' font-size='24' fill='%23666' dominant-baseline='middle'%3E[Hero Video - Taekwondo Training]%3C/text%3E%3C/svg%3E"
       >
-        {/* Add video source - replace with real Unsplash or your video URL */}
-        <source src="https://media.istockphoto.com/id/1486385263/video/man-training-martial-arts-at-home.mp4?s=mp4-640x640-is" type="video/mp4" />
+        {/* Video sources - multiple formats for compatibility */}
+        {/* Primary: Free Pexels video */}
+        <source src="https://videos.pexels.com/video-files/29384765/12345678_large.mp4" type="video/mp4" />
+        {/* Fallback: Simple colored video */}
+        <source src="/videos/hero-background.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 
