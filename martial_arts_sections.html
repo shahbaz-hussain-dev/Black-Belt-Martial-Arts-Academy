@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Belt Academy - Improved Sections</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ============ PROGRAMS/CLASSES SECTION ============ */
+        .programs-section {
+            background: linear-gradient(135deg, #D97706 0%, #C97706 100%);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .programs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .program-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .program-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .program-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .program-card p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .icon {
+            font-size: 1.8rem;
+            min-width: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #FFD700;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #FFD700;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #D97706;
+            border-color: white;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: #000000;
+            color: #f0f0f0;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #D97706;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #D97706;
+        }
+
+        .footer-contact {
+            background: rgba(217, 119, 6, 0.1);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #D97706;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .contact-icon {
+            color: #D97706;
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #D97706;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: #FFD700;
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .newsletter {
+            background: rgba(217, 119, 6, 0.15);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(217, 119, 6, 0.3);
+        }
+
+        .newsletter h4 {
+            margin-bottom: 15px;
+        }
+
+        .newsletter-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            background: white;
+            color: #000;
+        }
+
+        .newsletter-input input::placeholder {
+            color: #999;
+        }
+
+        .newsletter-input button {
+            padding: 12px 25px;
+            background: #D97706;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-input button:hover {
+            background: #FFD700;
+            color: #000;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(217, 119, 6, 0.2);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #D97706;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .programs-grid {
+                gap: 20px;
+            }
+
+            .newsletter-input {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ PROGRAMS/CLASSES SECTION ============ -->
+    <section class="programs-section">
+        <div class="programs-container">
+            <div class="section-header">
+                <h2>🥋 Our Programs</h2>
+                <p>Transform through discipline with our specialized training programs</p>
+            </div>
+
+            <div class="programs-grid">
+                <!-- Card 1 -->
+                <div class="program-card">
+                    <h3>
+                        <span class="icon">👶</span>
+                        Kids (5-12)
+                    </h3>
+                    <p>Coordination, discipline and fun in a safe, supervised environment. Perfect for building confidence and basic Taekwondo skills.</p>
+                    <a href="#kids" class="cta-button">Learn More →</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="program-card">
+                    <h3>
+                        <span class="icon">👦</span>
+                        Teens (13-17)
+                    </h3>
+                    <p>Strength, confidence and a clear belt progression with a peer community. Advanced techniques and leadership development.</p>
+                    <a href="#teens" class="cta-button">Learn More →</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="program-card">
+                    <h3>
+                        <span class="icon">👨</span>
+                        Adults (18+)
+                    </h3>
+                    <p>Fitness, self-defense and stress relief, with beginner-friendly batches. Train at your own pace with experienced instructors.</p>
+                    <a href="#adults" class="cta-button">Learn More →</a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="program-card">
+                    <h3>
+                        <span class="icon">⭐</span>
+                        Advanced Black Belt
+                    </h3>
+                    <p>Tournament preparation, advanced technique and teaching skills. Become a master and inspire the next generation.</p>
+                    <a href="#advanced" class="cta-button">Learn More →</a>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="program-card">
+                    <h3>
+                        <span class="icon">🏆</span>
+                        Competition Training
+                    </h3>
+                    <p>Specialized coaching for tournament competitors. Learn strategies, sparring techniques, and form excellence.</p>
+                    <a href="#competition" class="cta-button">Join Now →</a>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="program-card">
+                    <h3>
+                        <span class="icon">🎯</span>
+                        Private Classes
+                    </h3>
+                    <p>One-on-one personalized training. Perfect for those wanting specialized attention and faster progress.</p>
+                    <a href="#private" class="cta-button">Book Session →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Column 1: About -->
+                <div class="footer-section">
+                    <h4>🥋 Black Belt Academy</h4>
+                    <p style="margin-bottom: 15px; color: #b0b0b0;">
+                        Training students of all ages in Taekwondo. Building character, fitness, and confidence through discipline and dedication. Located in Islamabad & Rawalpindi.
+                    </p>
+                    <div class="social-links">
+                        <a href="#facebook" title="Facebook">f</a>
+                        <a href="#instagram" title="Instagram">📷</a>
+                        <a href="#youtube" title="YouTube">▶️</a>
+                        <a href="#whatsapp" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-section">
+                    <h4>🔗 Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#schedule">Schedule</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#staff">Our Instructors</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Resources -->
+                <div class="footer-section">
+                    <h4>📚 Resources</h4>
+                    <ul>
+                        <li><a href="#pricing">Pricing & Membership</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#belt-system">Belt System</a></li>
+                        <li><a href="#events">Events & Tournaments</a></li>
+                        <li><a href="#testimonials">Success Stories</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact -->
+                <div class="footer-contact">
+                    <h4 style="margin-top: 0;">📞 Contact Us</h4>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>Locations</strong><br>
+                            Islamabad & Rawalpindi
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">☎️</span>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +92 300 1234567
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div>
+                            <strong>Email</strong><br>
+                            academy@example.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">⏰</span>
+                        <div>
+                            <strong>Hours</strong><br>
+                            Mon-Sat: 4:00 PM - 9:00 PM
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter">
+                <h4>📧 Stay Updated</h4>
+                <p style="margin-bottom: 15px; font-size: 0.9rem;">Get the latest news, events, and special offers delivered to your inbox.</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Enter your email address">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Black Belt Martial Arts Academy. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#refund">Refund Policy</a>
+                    <a href="#sitemap">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
