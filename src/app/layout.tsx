@@ -17,8 +17,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Black Belt Martial Arts Academy | Islamabad & Rawalpindi",
-    template: "%s | Black Belt Martial Arts Academy",
+    default: "Universal Martial Arts & Fitness Center | Islamabad & Rawalpindi",
+    template: "%s | Universal Martial Arts & Fitness Center",
   },
   description:
     "Professional martial arts training from white belt to black belt in Islamabad and Rawalpindi. Book a free trial class today.",
