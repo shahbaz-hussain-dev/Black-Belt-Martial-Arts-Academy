@@ -2,7 +2,7 @@
 // and must be replaced when the client supplies real details.
 
 export const siteConfig = {
-  name: "Black Belt Martial Arts Academy",
+  name: "Universal Martial Arts & Fitness Center",
   // Set NEXT_PUBLIC_SITE_URL once the domain is decided (TBD by client).
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   // Set NEXT_PUBLIC_GA_MEASUREMENT_ID to enable Google Analytics (G-XXXXXXX).
