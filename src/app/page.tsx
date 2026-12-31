@@ -4,7 +4,6 @@ import EventsSection from "@/components/sections/EventsSection";
 import ProgramsOverview from "@/components/sections/ProgramsOverview";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import StudentStoriesSection from "@/components/sections/StudentStoriesSection";
-import CTASection from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
   title: "Martial Arts Academy in Islamabad & Rawalpindi",
@@ -36,8 +35,6 @@ export default function Home() {
         <StudentStoriesSection />
       </div>
 
-      {/* Black CTA section */}
-      <CTASection />
     </>
   );
 }

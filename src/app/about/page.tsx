@@ -7,7 +7,7 @@ import CTASection from "@/components/sections/CTASection";
 import { siteConfig } from "@/config/site.config";
 
 export const metadata: Metadata = {
-  title: "About Black Belt Martial Arts Academy",
+  title: "About Universal Martial Arts & Fitness Center",
   description: "Learn about the academy's approach to Taekwondo training, personal growth, and belt progression.",
 };
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-primary-gold">About the academy</p>
             <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-6xl">Strong skills. Stronger character.</h1>
             <p className="mb-8 max-w-xl text-lg leading-relaxed text-white/75">
-              Black Belt Martial Arts Academy helps students build Taekwondo skills through discipline, respect, and consistent progress.
+              Universal Martial Arts & Fitness Center helps students build Taekwondo skills through discipline, respect, and consistent progress.
             </p>
             <Link href="/programs" className="inline-flex h-12 items-center gap-3 bg-primary-gold px-6 font-semibold text-primary-black transition-colors hover:bg-primary-red hover:text-white">
               Explore our programs <FaArrowRight aria-hidden="true" />

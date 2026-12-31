@@ -1,124 +1,74 @@
-"use client";
-
 import Link from "next/link";
-import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock, FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock, FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 import { siteConfig } from "@/config/site.config";
 import { Container } from "@/components/ui";
+import FreeTrialButton from "@/components/forms/FreeTrialButton";
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "Programs", href: "/programs" },
+  { label: "Schedule", href: "/schedule" },
+  { label: "About", href: "/about" },
+];
+
+const socialLinks = [
+  { label: "Facebook", href: "https://facebook.com", Icon: FaFacebook },
+  { label: "Instagram", href: "https://instagram.com", Icon: FaInstagram },
+  { label: "YouTube", href: "https://youtube.com", Icon: FaYoutube },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-black text-white">
-      <Container className="grid auto-rows-fr gap-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="h-full rounded-lg border border-white/10 bg-white/[0.04] p-6">
-          <p className="font-heading text-lg font-bold text-primary-gold">{siteConfig.name}</p>
-          <p className="mt-2 text-sm text-neutral-lightGray">
-            Training in {siteConfig.locations.join(" & ")}
-          </p>
-        </div>
-
-        <div className="h-full rounded-lg border border-white/10 bg-white/[0.04] p-6">
-          <h2 className="mb-4 text-base font-bold text-primary-gold">Quick Links</h2>
-          <ul className="flex flex-col gap-3">
-            {siteConfig.navLinks.map(({ label, href }) => (
-              <li key={href}>
-                <Link href={href} className="text-sm text-neutral-lightGray hover:text-primary-gold transition-colors duration-200 flex items-center gap-2">
-                  <span className="text-primary-gold">›</span>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="h-full rounded-lg border border-white/10 bg-white/[0.04] p-6">
-          <h2 className="mb-4 text-base font-bold text-primary-gold">Contact Info</h2>
-          <div className="space-y-4 text-sm">
-            <div>
-              <div className="flex items-start gap-3 text-neutral-lightGray">
-                <FaMapMarkerAlt className="text-primary-gold mt-1 flex-shrink-0" />
-                <div>
-                  <p className="font-semibold text-white mb-1">Address</p>
-                  <p>{siteConfig.address}</p>
-                </div>
-              </div>
-            </div>
-            <div>
-              <div className="flex items-start gap-3 text-neutral-lightGray">
-                <FaClock className="text-primary-gold mt-1 flex-shrink-0" />
-                <div>
-                  <p className="font-semibold text-white mb-1">Hours</p>
-                  <p>{siteConfig.operatingHours}</p>
-                </div>
-              </div>
-            </div>
-            <div>
-              <a
-                href={`tel:${siteConfig.phoneDisplay.replace(/\s/g, "")}`}
-                className="flex items-center gap-3 text-neutral-lightGray hover:text-primary-gold transition-colors duration-200"
-              >
-                <FaPhone className="text-primary-gold flex-shrink-0" />
-                <span>{siteConfig.phoneDisplay}</span>
-              </a>
-            </div>
-            <div>
-              <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 text-neutral-lightGray hover:text-primary-gold transition-colors duration-200">
-                <FaEnvelope className="text-primary-gold flex-shrink-0" />
-                <span>{siteConfig.email}</span>
-              </a>
+    <footer className="border-t-2 border-primary-gold bg-[#101112] text-white">
+      <Container>
+        <div className="grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link href="/" className="mb-4 block text-xl font-bold leading-snug text-primary-gold">
+              {siteConfig.name}
+            </Link>
+            <p className="mb-5 text-base leading-relaxed text-white/85">
+              Empowering kids, teens, and adults with discipline, fitness, and self-defense across Islamabad &amp; Rawalpindi.
+            </p>
+            <div className="flex gap-2">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-primary-gold/30 bg-white/5 text-primary-gold transition-colors hover:bg-primary-gold hover:text-black">
+                  <Icon size={17} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
+            <nav aria-label="Quick Links">
+              <h2 className="mb-4 text-xl font-semibold text-primary-gold">Quick Links</h2>
+              <ul className="space-y-3">
+                {quickLinks.map(({ label, href }) => (
+                  <li key={label}><Link href={href} className="flex items-center gap-3 text-base text-white/85 hover:text-primary-gold"><span className="text-primary-gold" aria-hidden="true">›</span>{label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          <div>
+            <h2 className="mb-4 text-xl font-semibold text-primary-gold">Contact Info</h2>
+            <ul className="space-y-3 text-base text-white/85">
+              <li className="flex items-start gap-3"><FaMapMarkerAlt className="mt-1 shrink-0 text-primary-gold" aria-hidden="true" /> Address: Islamabad &amp; Rawalpindi</li>
+              <li className="flex items-start gap-3"><FaClock className="mt-1 shrink-0 text-primary-gold" aria-hidden="true" /> Hours: {siteConfig.operatingHours}</li>
+              <li><a className="flex items-center gap-3 hover:text-primary-gold" href={`tel:${siteConfig.phoneDisplay.replace(/\s/g, "")}`}><FaPhoneAlt className="text-primary-gold" aria-hidden="true" />{siteConfig.phoneDisplay}</a></li>
+              <li><a className="flex items-center gap-3 break-all hover:text-primary-gold" href={`mailto:${siteConfig.email}`}><FaEnvelope className="shrink-0 text-primary-gold" aria-hidden="true" />{siteConfig.email}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="mb-4 text-xl font-semibold text-primary-gold">Start Training</h2>
+            <p className="mb-5 text-base leading-relaxed text-white/85">Not sure which class fits you best? Try a session for free.</p>
+            <FreeTrialButton className="rounded-lg" />
+          </div>
         </div>
-
-        <div className="h-full rounded-lg border border-white/10 bg-white/[0.04] p-6">
-          <h2 className="mb-4 text-base font-bold text-primary-gold">Follow Us</h2>
-          <p className="text-sm text-neutral-lightGray mb-6">Connect with us on social media</p>
+        <div className="flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/70 sm:flex-row sm:items-center">
+          <p>&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
           <div className="flex gap-4">
-            <a
-              href="https://facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-primary-gold/20 hover:bg-primary-gold rounded-full flex items-center justify-center text-primary-gold hover:text-primary-black transition-all duration-300"
-              aria-label="Facebook"
-            >
-              <FaFacebook size={18} />
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-primary-gold/20 hover:bg-primary-gold rounded-full flex items-center justify-center text-primary-gold hover:text-primary-black transition-all duration-300"
-              aria-label="Instagram"
-            >
-              <FaInstagram size={18} />
-            </a>
-            <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-primary-gold/20 hover:bg-primary-gold rounded-full flex items-center justify-center text-primary-gold hover:text-primary-black transition-all duration-300"
-              aria-label="YouTube"
-            >
-              <FaYoutube size={18} />
-            </a>
+            <Link href="/privacy" className="hover:text-primary-gold">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-primary-gold">Terms of Service</Link>
           </div>
         </div>
       </Container>
-
-      <div className="border-t border-neutral-darkGray py-8">
-        <Container className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-xs text-neutral-lightGray">
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-          </div>
-          <div className="flex gap-6 text-xs">
-            <Link href="/privacy" className="text-neutral-lightGray hover:text-primary-gold transition-colors duration-200">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="text-neutral-lightGray hover:text-primary-gold transition-colors duration-200">
-              Terms of Service
-            </Link>
-          </div>
-        </Container>
-      </div>
     </footer>
   );
 }

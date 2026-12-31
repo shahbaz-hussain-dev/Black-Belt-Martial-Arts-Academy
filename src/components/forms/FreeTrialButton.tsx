@@ -14,16 +14,17 @@ const FreeTrialForm = dynamic(() => import("./FreeTrialForm"), {
 type FreeTrialButtonProps = {
   className?: string;
   variant?: "primary" | "secondary";
+  label?: string;
 };
 
-export default function FreeTrialButton({ className, variant = "primary" }: FreeTrialButtonProps) {
+export default function FreeTrialButton({ className, variant = "primary", label = "Book Your Free Trial" }: FreeTrialButtonProps) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
 
   return (
     <>
       <Button variant={variant} className={className} onClick={() => setOpen(true)}>
-        Book Your Free Trial
+        {label}
       </Button>
       <Modal open={open} onClose={close} title="Book Your Free Trial">
         <FreeTrialForm />

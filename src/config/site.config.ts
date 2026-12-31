@@ -19,7 +19,6 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "Programs", href: "/programs" },
     { label: "Schedule", href: "/schedule" },
-    { label: "FAQ", href: "/faq" },
     { label: "About", href: "/about" },
   ],
 } as const;

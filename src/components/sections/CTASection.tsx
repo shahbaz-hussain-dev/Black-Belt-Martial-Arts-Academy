@@ -1,23 +1,29 @@
+import { FaPhoneAlt } from "react-icons/fa";
 import { Container } from "@/components/ui";
 import { siteConfig } from "@/config/site.config";
 import FreeTrialButton from "@/components/forms/FreeTrialButton";
 
 export default function CTASection() {
   return (
-    <section className="bg-warm-cream py-20 text-white">
-      <Container className="text-center">
-        <h2 className="mb-4 text-5xl font-bold">Start Your Journey to Black Belt</h2>
-        <p className="mx-auto mb-8 max-w-2xl text-lg font-semibold text-primary-gold">
-          Book a free trial class and see whether our academy is the right fit for you.
-        </p>
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <FreeTrialButton variant="primary" className="w-full sm:w-auto" />
-          <a
-            href={`tel:${siteConfig.phoneDisplay.replace(/\s/g, "")}`}
-            className="inline-flex h-12 w-full items-center justify-center rounded-none bg-primary-gold px-6 font-semibold text-primary-black transition-colors duration-200 hover:bg-primary-red hover:text-white sm:w-auto"
-          >
-            Call {siteConfig.phoneDisplay}
-          </a>
+    <section className="bg-[#101112] py-10 text-white md:py-14">
+      <Container>
+        <div className="flex flex-col gap-6 rounded-xl border-2 border-primary-gold/50 bg-white/[0.025] p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <h2 className="mb-2 text-2xl font-bold text-white md:text-3xl">
+              Ready to Start Your Martial Arts Journey?
+            </h2>
+            <p className="text-primary-gold">Join our community in Islamabad &amp; Rawalpindi today.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <FreeTrialButton label="Book Free Trial" className="rounded-lg whitespace-nowrap" />
+            <a
+              href={`tel:${siteConfig.phoneDisplay.replace(/\s/g, "")}`}
+              className="inline-flex h-12 items-center justify-center gap-3 rounded-lg border border-primary-gold px-5 font-semibold text-white transition-colors hover:bg-primary-gold hover:text-primary-black"
+            >
+              <FaPhoneAlt className="text-primary-gold" aria-hidden="true" />
+              Call {siteConfig.phoneDisplay}
+            </a>
+          </div>
         </div>
       </Container>
     </section>
